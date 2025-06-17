@@ -5,39 +5,37 @@ Welcome to the **GBL-Ninja Library** documentation! This library provides compre
 ## Quick Navigation
 
 ### 📚 **Getting Started**
-- [[Installation](https://claude.ai/chat/Installation)](Installation) - Add the library to your project
-- [[Quick Start Guide](https://claude.ai/chat/Quick-Start-Guide)](Quick-Start-Guide) - Basic usage examples
-- [[GBL Format Overview](https://claude.ai/chat/GBL-Format-Overview)](GBL-Format-Overview) - Understanding the file format
+- [[Installation](https:)](Installation) - Add the library to your project
+- [[Quick Start Guide](https:)](Quick-Start-Guide) - Basic usage examples
+- [[GBL Format Overview](https:)](GBL-Format-Overview) - Understanding the file format
 
 ### 🔧 **API Documentation**
 - [[Gbl API](https://github.com/VladimirOnix/gbl-ninja/blob/main/library/src/main/kotlin/GblParser.kt)](GblParser-API) - Main parser class
-- [[GblBuilder API](https://claude.ai/chat/GblBuilder-API)](GblBuilder-API) - Builder pattern for creating GBL files
-- [[Tag Types](https://claude.ai/chat/Tag-Types)](Tag-Types) - All supported GBL tag types
-- [[Serialization](https://claude.ai/chat/Serialization)](Serialization) - JSON serialization/deserialization
+- [[GblBuilder API](https:)](GblBuilder-API) - Builder pattern for creating GBL files
+- [[Tag Types](https:)](Tag-Types) - All supported GBL tag types
+- [[Serialization](https:)](Serialization) - JSON serialization/deserialization
 
 ### 📖 **Guides & Tutorials**
-- [[Creating GBL Files](https://claude.ai/chat/Creating-GBL-Files)](Creating-GBL-Files) - Step-by-step guide
-- [[Parsing Existing Files](https://claude.ai/chat/Parsing-Existing-Files)](Parsing-Existing-Files) - Reading and analyzing GBL files
-- [[Modifying GBL Files](https://claude.ai/chat/Modifying-GBL-Files)](Modifying-GBL-Files) - Updating existing files
-- [[Security Features](https://claude.ai/chat/Security-Features)](Security-Features) - Certificates and signatures
-- [[Compression Support](https://claude.ai/chat/Compression-Support)](Compression-Support) - LZ4 and LZMA compression
+- [[Creating GBL Files](https:)](Creating-GBL-Files) - Step-by-step guide
+- [[Parsing Existing Files](https:)](Parsing-Existing-Files) - Reading and analyzing GBL files
+- [[Modifying GBL Files](https:)](Modifying-GBL-Files) - Updating existing files
+- [[Security Features](https:)](Security-Features) - Certificates and signatures
+- [[Compression Support](https:)](Compression-Support) - LZ4 and LZMA compression
 
 ### 🛠️ **Advanced Topics**
-- [[Container System](https://claude.ai/chat/Container-System)](Container-System) - Advanced tag management
-- [[Error Handling](https://claude.ai/chat/Error-Handling)](Error-Handling) - Best practices for error handling
-- [[Performance Tips](https://claude.ai/chat/Performance-Tips)](Performance-Tips) - Optimization guidelines
-- [[Custom Tag Types](https://claude.ai/chat/Custom-Tag-Types)](Custom-Tag-Types) - Extending the library
+- [[Container System](https:)](Container-System) - Advanced tag management
+- [[Error Handling](https:)](Error-Handling) - Best practices for error handling
+- [[Performance Tips](https:)](Performance-Tips) - Optimization guidelines
+- [[Custom Tag Types](https:)](Custom-Tag-Types) - Extending the library
 
 ### 🔍 **Reference**
-- [[Tag ID Reference](https://claude.ai/chat/Tag-ID-Reference)](Tag-ID-Reference) - Complete list of tag IDs
-- [[File Structure](https://claude.ai/chat/File-Structure)](File-Structure) - Binary format specification
-- [[API Reference](https://claude.ai/chat/API-Reference)](API-Reference) - Complete API documentation
-- [[Troubleshooting](https://claude.ai/chat/Troubleshooting)](Troubleshooting) - Common issues and solutions
+- [[Tag ID Reference](https:)](Tag-ID-Reference) - Complete list of tag IDs
+- [[File Structure](https:)](File-Structure) - Binary format specification
+- [[API Reference](https:)](API-Reference) - Complete API documentation
+- [[Troubleshooting](https:)](Troubleshooting) - Common issues and solutions
 
 ### 💡 **Examples**
-- [[Basic Examples](https://claude.ai/chat/Basic-Examples)](Basic-Examples) - Simple usage scenarios
-- [[Advanced Examples](https://claude.ai/chat/Advanced-Examples)](Advanced-Examples) - Complex use cases
-- [[Integration Examples](https://claude.ai/chat/Integration-Examples)](Integration-Examples) - Using with Android projects
+- [[Basic Examples](https:)](Basic-Examples) - Simple usage scenarios
 
 ## What is GBL?
 
@@ -86,11 +84,8 @@ val gblBytes = builder.buildToByteArray()
 ```
 
 ## Need Help?
-
-- Check the [[Troubleshooting](https://claude.ai/chat/Troubleshooting)](Troubleshooting) page for common issues
-- Review [[Examples](https://claude.ai/chat/Basic-Examples)](Basic-Examples) for usage patterns
-- Browse the [[API Reference](https://claude.ai/chat/API-Reference)](API-Reference) for detailed documentation
+- Review [[Examples](https:)](Basic-Examples) for usage patterns
 
 ---
 
-**Next:** Start with the [[Installation](https://claude.ai/chat/Installation)](Installation) guide to add the library to your project.
+**Next:** Start with the [[Installation](https:)](Installation) guide to add the library to your project.

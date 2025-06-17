@@ -10,7 +10,7 @@ Welcome to the **GBL-Ninja Library** documentation! This library provides compre
 - [[GBL Format Overview](https://claude.ai/chat/GBL-Format-Overview)](GBL-Format-Overview) - Understanding the file format
 
 ### 🔧 **API Documentation**
-- [[GblParser API](https://claude.ai/chat/GblParser-API)](GblParser-API) - Main parser class
+- [[Gbl API](https://github.com/VladimirOnix/gbl-ninja/blob/main/library/src/main/kotlin/GblParser.kt)](GblParser-API) - Main parser class
 - [[GblBuilder API](https://claude.ai/chat/GblBuilder-API)](GblBuilder-API) - Builder pattern for creating GBL files
 - [[Tag Types](https://claude.ai/chat/Tag-Types)](Tag-Types) - All supported GBL tag types
 - [[Serialization](https://claude.ai/chat/Serialization)](Serialization) - JSON serialization/deserialization

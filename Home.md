@@ -1,67 +1,63 @@
-# GBL-Ninja Library Wiki
+# GBL-Ninja
 
-Welcome to the **GBL-Ninja Library** documentation! This library provides comprehensive tools for parsing, creating, and manipulating GBL (Gecko Bootloader) files used in Silicon Labs firmware updates.
+**GBL-Ninja** is a comprehensive toolkit for working with GBL (Gecko Bootloader) files used in Silicon Labs firmware updates.
 
-## Quick Navigation
+## 🚀 Overview
 
-### 📚 **Getting Started**
-- [[Installation](https:)](Installation) - Add the library to your project
-- [[Quick Start Guide](https:)](Quick-Start-Guide) - Basic usage examples
-- [[GBL Format Overview](https:)](GBL-Format-Overview) - Understanding the file format
+GBL-Ninja provides both a powerful Kotlin library and a command-line tool for parsing, creating, and manipulating GBL files. Whether you're developing firmware update systems or analyzing existing GBL files, this toolkit has you covered.
 
-### 🔧 **API Documentation**
-- [[Gbl API](https://github.com/VladimirOnix/gbl-ninja/blob/main/library/src/main/kotlin/GblParser.kt)](GblParser-API) - Main parser class
-- [[GblBuilder API](https:)](GblBuilder-API) - Builder pattern for creating GBL files
-- [[Tag Types](https:)](Tag-Types) - All supported GBL tag types
-- [[Serialization](https:)](Serialization) - JSON serialization/deserialization
+## 📦 Project Structure
 
-### 📖 **Guides & Tutorials**
-- [[Creating GBL Files](https:)](Creating-GBL-Files) - Step-by-step guide
-- [[Parsing Existing Files](https:)](Parsing-Existing-Files) - Reading and analyzing GBL files
-- [[Modifying GBL Files](https:)](Modifying-GBL-Files) - Updating existing files
-- [[Security Features](https:)](Security-Features) - Certificates and signatures
-- [[Compression Support](https:)](Compression-Support) - LZ4 and LZMA compression
+This repository contains two main components:
 
-### 🛠️ **Advanced Topics**
-- [[Container System](https:)](Container-System) - Advanced tag management
-- [[Error Handling](https:)](Error-Handling) - Best practices for error handling
-- [[Performance Tips](https:)](Performance-Tips) - Optimization guidelines
-- [[Custom Tag Types](https:)](Custom-Tag-Types) - Extending the library
+- **[[Library](https://)](Library)** - Core Kotlin library for parsing and creating GBL files
+- **[[CLI Tool](https://)](gbl-tool-cli)** - Command-line tool for GBL file manipulation
 
-### 🔍 **Reference**
-- [[Tag ID Reference](https:)](Tag-ID-Reference) - Complete list of tag IDs
-- [[File Structure](https:)](File-Structure) - Binary format specification
-- [[API Reference](https:)](API-Reference) - Complete API documentation
-- [[Troubleshooting](https:)](Troubleshooting) - Common issues and solutions
+## 🎯 Key Features
 
-### 💡 **Examples**
-- [[Basic Examples](https:)](Basic-Examples) - Simple usage scenarios
+### Core Capabilities
+- **Parse** existing GBL files into structured data
+- **Create** new GBL files from scratch
+- **Modify** existing GBL files
+- **Validate** file integrity with CRC checks
+- **Support** for compression (LZ4, LZMA)
+- **Security** features (ECDSA signatures, encryption)
 
-## What is GBL?
+### Supported Tag Types
+- `HEADER_V3` - GBL file header (version 3)
+- `APPLICATION` - Application data and metadata
+- `BOOTLOADER` - Bootloader information
+- `PROG` - Raw programming data
+- `PROG_LZ4` / `PROG_LZMA` - Compressed programming data
+- `METADATA` - File metadata
+- `SE_UPGRADE` - SE upgrade data
+- `ENCRYPTION_*` - Encryption features
+- `SIGNATURE_*` - Digital signatures
+- `CERTIFICATE_*` - Security certificates
+- `END` - File termination with CRC
 
-**GBL (Gecko Bootloader)** is a binary file format used for firmware updates on Silicon Labs devices. It provides:
+## 🛠️ Quick Start
 
-- **Modular design** with different tag types for different purposes
-- **Security features** including ECDSA signatures and encryption
-- **Compression support** with LZ4 and LZMA algorithms
-- **Version management** and dependency checking
-- **Multi-platform support** for various Silicon Labs devices
+### Using the Library
 
-## Library Features
-
-✅ **Parse** existing GBL files into structured objects  
-✅ **Create** new GBL files from scratch  
-✅ **Modify** existing tag contents  
-✅ **Validate** file integrity with automatic CRC verification  
-✅ **Support** for all standard GBL tag types  
-✅ **Compress** data with LZ4 and LZMA algorithms  
-✅ **Secure** files with ECDSA signatures and encryption  
-✅ **Serialize** tags to JSON for storage and transfer  
-✅ **Container system** for advanced tag management  
-
-## Quick Example
+Add to your project:
 
 ```kotlin
+repositories {
+    maven("https://jitpack.io")
+}
+
+dependencies {
+    implementation("com.github.VladimirOnix:gbl-ninja:v3")
+}
+```
+
+Basic usage:
+
+```kotlin
+import Gbl
+import results.ParseResult
+
 // Parse existing GBL file
 val parser = Gbl()
 val result = parser.parseByteArray(gblFileBytes)
@@ -83,9 +79,66 @@ val builder = Gbl.GblBuilder.create()
 val gblBytes = builder.buildToByteArray()
 ```
 
-## Need Help?
-- Review [[Examples](https:)](Basic-Examples) for usage patterns
+### Using the CLI Tool
+
+```bash
+# Analyze GBL file
+./gblninja.sh -i -f firmware.gbl
+
+# Create new GBL file
+./gblninja.sh --pack -f new.gbl
+
+# Add program data
+./gblninja.sh --add -f firmware.gbl --index 1 --type prog --address 0x08000000 --data app.bin
+```
+
+## 📋 About GBL Format
+
+GBL (Gecko Bootloader) is a binary file format used for firmware updates on Silicon Labs devices. It consists of tagged data blocks that contain:
+
+- Application code and data
+- Bootloader updates  
+- Security certificates and signatures
+- Metadata and version information
+
+### File Structure
+
+```
+┌─────────────┬─────────────┬──────────────────┐
+│  Tag ID     │ Data Length │    Tag Data      │
+│  (4 bytes)  │  (4 bytes)  │   (variable)     │
+│  uint32_le  │  uint32_le  │   byte array     │
+└─────────────┴─────────────┴──────────────────┘
+```
+
+All multi-byte values use **Little-Endian** byte order.
+
+## 🔧 Installation
+
+### Prerequisites
+- Java 17 or higher (for CLI tool)
+- Kotlin/JVM environment (for library development)
+
+### CLI Tool Setup
+1. Download `gbl-ninja.jar` from releases
+2. Use provided wrapper scripts:
+   - Linux/macOS: `./gblninja.sh`
+   - Windows: `gblninja.bat`
+3. Or run directly: `java -jar gbl-ninja.jar`
+
+## 📖 Documentation
+
+- **[[Library Documentation](https://)](Library)** - Complete API reference and examples
+- **[[CLI Tool Documentation](https://)](gbl-tool-cli)** - Command-line usage guide
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+Apache License 2.0
 
 ---
 
-**Next:** Start with the [[Installation](https:)](Installation) guide to add the library to your project.
+For detailed documentation and examples, explore the **[[Library](https:)](Library)** and **[[CLI Tool](https://)](gbl-tool-cli)** pages.

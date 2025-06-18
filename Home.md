@@ -10,8 +10,8 @@ GBL-Ninja provides both a powerful Kotlin library and a command-line tool for pa
 
 This repository contains two main components:
 
-- **[[Library](https://)](Library)** - Core Kotlin library for parsing and creating GBL files
-- **[[CLI Tool](https://)](gbl-tool-cli)** - Command-line tool for GBL file manipulation
+- **[[Library](https://github.com/VladimirOnix/gbl-ninja/tree/main/library)](Library)** - Core Kotlin library for parsing and creating GBL files
+- **[[CLI Tool](https://github.com/VladimirOnix/gbl-ninja/tree/main/gbl-tool-cli)](gbl-tool-cli)** - Command-line tool for GBL file manipulation
 
 ## 🎯 Key Features
 
@@ -128,8 +128,8 @@ All multi-byte values use **Little-Endian** byte order.
 
 ## 📖 Documentation
 
-- **[[Library Documentation](https://)](Library)** - Complete API reference and examples
-- **[[CLI Tool Documentation](https://)](gbl-tool-cli)** - Command-line usage guide
+- **[[Library Documentation](https://github.com/VladimirOnix/gbl-ninja/tree/main/library)](Library)** - Complete API reference and examples
+- **[[CLI Tool Documentation](https://github.com/VladimirOnix/gbl-ninja/tree/main/gbl-tool-cli)](gbl-tool-cli)** - Command-line usage guide
 
 ## 🤝 Contributing
 
@@ -141,4 +141,4 @@ Apache License 2.0
 
 ---
 
-For detailed documentation and examples, explore the **[[Library](https:)](Library)** and **[[CLI Tool](https://)](gbl-tool-cli)** pages.
+For detailed documentation and examples, explore the **[[Library](https://github.com/VladimirOnix/gbl-ninja/tree/main/library)](Library)** and **[[CLI Tool](https://github.com/VladimirOnix/gbl-ninja/tree/main/gbl-tool-cli)](gbl-tool-cli)** pages.
